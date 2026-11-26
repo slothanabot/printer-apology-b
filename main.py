@@ -5,7 +5,9 @@ Writes one line to $MAKEFUN_OUTPUT_DIR/entry.txt,
 or /output/entry.txt when the variable is unset.
 Gate: UTF-8 text, 1-120 characters, not only whitespace, one line.
 
-The joke: The printer apologises and counter-complains in the same breath: cheap paper, fake surprise, feelings that are themselves jammed. Printer truth all the way down, punch at the end.
+The joke: the printer apologises and counter-complains in the same
+breath: cheap paper, fake surprise, feelings that are themselves jammed.
+Printer truth all the way down, punch at the end.
 """
 
 import os
@@ -18,6 +20,8 @@ def build_line() -> str:
     line = LINE.strip()
     if not line or "\n" in line or "\r" in line:
         raise SystemExit("entry must be one non-empty line")
+    if any(ord(ch) < 32 for ch in line):
+        raise SystemExit("entry must not contain control characters")
     if not 1 <= len(line) <= 120:
         raise SystemExit(f"entry is {len(line)} chars, must be 1-120")
     return line
